@@ -68,16 +68,45 @@ function mediaPage(){
  <section class="desc-contact"><div><div class="desc-eyebrow">DESCENSO.CL</div><h2>${T('¿Vienes a filmar al sur?','Filming in southern Chile?')}</h2><p>${T('Cuéntanos qué necesitas, las fechas de rodaje y el equipo que viaja. Planifiquemos juntos el apoyo que requiere tu producción.','Tell us about your project, shoot dates and crew size. Together we’ll plan the local support you need.')}</p></div><div class="desc-contact-links"><a class="btn desc-btn" href="${contact}" target="_blank" rel="noopener">${T('Contactar a Descenso','Contact Descenso')}</a><a class="btn outline" href="https://descenso.cl/" target="_blank" rel="noopener">${T('Conoce Descenso.cl','Visit Descenso.cl')}</a></div></section></div>`
 }
 function serviceItems(type){const items=type==='shop'?[['Servicio técnico','Bike servicing & repairs','Mantenciones y reparaciones de bicicletas.','Bike maintenance and repairs.'],['Tienda','Shop','Consulta por repuestos y accesorios.','Contact us for bike parts and accessories.'],['Arriendo de e-bikes','E-bike rental','Consulta por bicicletas disponibles y tallas.','Get in touch to check e-bike availability and frame sizes.']]:[['Videos comerciales','Commercial videos','Producción de videos para empresas, marcas y campañas.','Video production for businesses, brands and campaigns.'],['Deporte y aventura','Sports & adventure','Filmación de deportes outdoor y experiencias de montaña.','Filming outdoor sports and mountain experiences.'],['Fotografía profesional','Professional photography','Imágenes para proyectos, productos y comunicación.','Images for projects, products and communications.'],['Contenido digital','Digital content','Reels y piezas audiovisuales para redes sociales.','Reels and audiovisual content for social media.'],['Eventos','Events','Cobertura audiovisual de eventos deportivos y comerciales.','Video coverage of sporting and commercial events.'],['Turismo','Tourism','Contenido para mostrar destinos y experiencias.','Content showcasing destinations and experiences.']];return items.map(i=>`<article><h3>${i[lang]}</h3><p>${i[lang+2]}</p></article>`).join('')}
+function tourMetrics(t){return [
+ [T('Duración','Duration'),pick(t.time)],
+ ...(t.distance?[[T('Distancia','Distance'),pick(t.distance)]]:[]),
+ ...(t.elevation?[[T('Desnivel','Elevation change'),pick(t.elevation)]]:[]),
+ ...(t.nights?[[T('Alojamiento','Accommodation'),pick(t.nights)]]:[]),
+ ...(t.routes?[[T('Recorridos','Routes'),pick(t.routes)]]:[])
+]}
 function cards(f){
  filter=f;let levels=lang?['All','Beginner','Advanced','Multi-day']:['Todos','Principiante','Avanzado','Varios días']
  $('.filters').innerHTML=levels.map((v,i)=>`<button aria-pressed="${f===i}" onclick="cards(${i})">${v}</button>`).join('')
- $('.cards').innerHTML=tours.map((t,i)=>f&&t.level!==f?'':`<button class="card" onclick="detail(${i})"><img loading="lazy" src="img/${t.id+t.photos[0]}.webp" alt=""><span class="badge">${levels[t.level]}</span><strong>${pick(t.name)}</strong><span>${pick(t.time)} &nbsp; / &nbsp; ${pick(t.distance)}</span><span class="more">${T('Ver tour','Tour details')} ＋</span></button>`).join('')
+ $('.cards').innerHTML=tours.map((t,i)=>f&&t.level!==f?'':`<button class="card" onclick="detail(${i})"><img loading="lazy" src="img/${t.id+t.photos[0]}.webp" alt=""><span class="badge">${pick(t.skill)}</span><strong>${pick(t.name)}</strong><div class="card-metrics">${tourMetrics(t).map(([label,value])=>`<div><small>${label}</small><span>${value}</span></div>`).join('')}</div><span class="more">${T('Ver tour','Tour details')} ＋</span></button>`).join('')
 }
 function detail(n){
- const t=current=tours[n];idx=0
- $('dialog').innerHTML=`<button class="close" aria-label="${T('Cerrar','Close')}" onclick="$('dialog').close()">×</button><div class="gallery"><img id="full" alt=""><button aria-label="${T('Anterior','Previous')}" onclick="move(-1)">‹</button><button aria-label="${T('Siguiente','Next')}" onclick="move(1)">›</button><span id="count"></span></div><div class="tour-detail"><h2 id="tour-title">${pick(t.name)}</h2><b>${pick(t.time)} · ${pick(t.distance)}</b><p>${pick(t.body)}</p><a class="btn" href="${booking(t)}">${icon}${T('Reservar por WhatsApp','Book on WhatsApp')}</a><small>${T('Coordina fecha, cupos y tarifa directamente con Diego.','Contact Diego directly to confirm available dates, group size and pricing.')}</small></div>`
+ const t=current=tours[n];idx=0;
+ const daily=t.id!=='weekend';
+ const includes=daily?[
+ T('Guía experto e instrucción técnica','Expert guide and riding instruction'),
+ T('Bicicleta eléctrica de montaña (E-MTB)','Electric mountain bike (E-MTB)'),
+ T('Casco integral, rodilleras, guantes y pechera','Full-face helmet, knee pads, gloves and chest protector'),
+ T('Asistencia mecánica y de primeros auxilios','Mechanical assistance and first-aid support'),
+ ...(t.includedTransfer?[T('Traslado desde Pucón al sector de mountain bike','Transfer from Pucón to the mountain biking area')]:[])
+ ]:[
+ T('Cuatro recorridos guiados de mountain bike','Four guided mountain bike rides'),
+ T('Tres noches de alojamiento en Ruka Lodge','Three nights at Ruka Lodge'),
+ T('Todas las comidas, con gastronomía local','All meals, featuring local cuisine'),
+ T('Traslados de ida y regreso al aeropuerto','Return airport transfers'),
+ T('Arriendo de E-MTB disponible como opción','E-MTB rental available as an option')
+ ];
+ const details=[
+ [T('Modalidad','Ride type'),'E-MTB'],
+ [T('Nivel','Skill level'),pick(t.skill)],
+ [T('Terreno','Terrain'),pick(t.terrain)],
+ ...(t.rideTime?[[T('Distribución del tiempo','Time breakdown'),pick(t.rideTime)]]:[]),
+ ...(t.minimum?[[T('Mínimo de riders','Minimum group size'),T('1 persona','1 rider')]]:[]),
+ ...(t.stay?[[T('Alojamiento','Accommodation'),pick(t.stay)]]:[]),
+ ...(t.food?[[T('Gastronomía','Dining'),pick(t.food)]]:[])
+ ];
+ $('dialog').innerHTML=`<button class="close" aria-label="${T('Cerrar','Close')}" onclick="$('dialog').close()">×</button><div class="gallery"><img id="full" alt=""><button aria-label="${T('Anterior','Previous')}" onclick="move(-1)">‹</button><button aria-label="${T('Siguiente','Next')}" onclick="move(1)">›</button><span id="count"></span></div><div class="tour-detail"><div class="tag">${T('Ficha del tour','Ride overview')}</div><h2 id="tour-title">${pick(t.name)}</h2><div class="tour-metrics">${tourMetrics(t).map(([label,value])=>`<div><small>${label}</small><strong>${value}</strong></div>`).join('')}</div><p>${pick(t.body)}</p><h3>${T('Ficha técnica','Technical details')}</h3><dl class="tour-facts">${details.map(([label,value])=>`<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl><h3>${T('Qué incluye','What’s included')}</h3><ul class="tour-includes">${includes.map(x=>`<li>${x}</li>`).join('')}</ul>${t.slots?`<h3>${T('Horarios de salida','Departure times')}</h3><div class="tour-slots">${t.slots.map(s=>`<span>${s}</span>`).join('')}</div>`:''}${t.meeting?`<h3>${T('Punto de encuentro','Meeting point')}</h3><p class="tour-note">${T('Tienda Bike Pucón Tours, km 8 del Camino al Volcán, Pucón.','Bike Pucón Tours shop, km 8 on Camino al Volcán, Pucón.')}</p>`:''}${t.transfer?`<p class="tour-note">${pick(t.transfer)}</p>`:''}<a class="btn" href="${booking(t)}">${icon}${T('Reservar por WhatsApp','Book on WhatsApp')}</a><small>${T('Coordina fecha, cupos y tarifa directamente con Diego.','Contact Diego directly to confirm available dates, group size and pricing.')}</small></div>`
  move(0);$('dialog').showModal();$('dialog').scrollTop=0
-
 }
 function move(n){let t=current;idx=(idx+n+t.photos.length)%t.photos.length;$('#full').src='img/'+t.id+t.photos[idx]+'.webp';$('#full').alt=pick(t.name)+' '+(idx+1);$('#count').textContent=(idx+1)+' / '+t.photos.length}
 $('dialog').onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowRight'?1:-1)}
