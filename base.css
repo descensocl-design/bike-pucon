@@ -180,3 +180,12 @@ body[data-page=media] footer{background:#101516}
 .tour-detail .tour-note{font-size:14px;line-height:1.5;margin:10px 0 20px}
 @media(min-width:741px){dialog[open]{align-items:start;grid-template-columns:minmax(0,42%) minmax(0,58%)}dialog .gallery{position:sticky;top:0;min-height:0;height:clamp(400px,84dvh,760px)}dialog .close{position:sticky;top:10px;right:10px;grid-column:2;grid-row:1;justify-self:end;align-self:start;margin:10px;z-index:3}.gallery{grid-column:1;grid-row:1}.tour-detail{grid-column:2;grid-row:1;min-width:0;padding:42px 7% 32px}}
 @media(max-width:740px){.card-metrics{margin-inline:15px}.tour-metrics>div{flex-basis:84px}.tour-metrics strong{font-size:16px}}
+
+/* Tour prices */
+.tour-price{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;background:#e8efe7;border-left:3px solid var(--orange);padding:11px 13px;border-radius:4px}
+.tour-price>span{font-size:12px;font-weight:600;color:#42564b}
+.tour-price>strong{font:800 clamp(18px,2vw,23px)/1.18 Arial,sans-serif;letter-spacing:-.02em;color:#12251b;margin:0;text-transform:none}
+.card .tour-price{margin:10px 20px 12px}
+.tour-detail .tour-price{margin:14px 0 16px}
+.tour-detail .tour-price>strong{font-size:26px}
+@media(max-width:740px){.card .tour-price{margin-inline:15px}}

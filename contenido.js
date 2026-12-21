@@ -42,7 +42,8 @@ const tours=[
       "14:00–16:00",
       "17:00–19:00"
     ],
-    "meeting": true
+    "meeting": true,
+    "price": 150000
   },
   {
     "id": "enduro",
@@ -86,7 +87,8 @@ const tours=[
     "transfer": [
       "Traslado Pucón–tienda Bike Pucón (km 8) no incluido. Disponible previa solicitud al reservar, por $10.000 adicionales.",
       "Transfer from Pucón to the Bike Pucón shop (km 8) is not included. Available on request when booking for an additional CLP 10,000."
-    ]
+    ],
+    "price": 140000
   },
   {
     "id": "patron",
@@ -124,7 +126,8 @@ const tours=[
       "08:00–13:00",
       "14:00–19:00"
     ],
-    "includedTransfer": true
+    "includedTransfer": true,
+    "price": 160000
   },
   {
     "id": "cerduo",
@@ -168,7 +171,8 @@ const tours=[
       "14:00–19:00"
     ],
     "minimum": 1,
-    "includedTransfer": true
+    "includedTransfer": true,
+    "price": 160000
   },
   {
     "id": "weekend",
@@ -217,7 +221,8 @@ const tours=[
     "transfer": [
       "Traslados aeropuerto–Pucón–aeropuerto incluidos.",
       "Return airport transfers to and from Pucón included."
-    ]
+    ],
+    "price": 850000
   }
 ]
 const preguntas=[
