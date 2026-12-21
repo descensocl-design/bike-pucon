@@ -36,11 +36,8 @@ const tours=[
       "Forest, volcanic lava flows and easy trails"
     ],
     "slots": [
-      "08:00–10:00",
-      "10:00–12:00",
-      "12:00–14:00",
-      "14:00–16:00",
-      "17:00–19:00"
+      "10:00–13:00",
+      "16:00–19:00"
     ],
     "meeting": true,
     "price": 150000
@@ -127,7 +124,8 @@ const tours=[
       "14:00–19:00"
     ],
     "includedTransfer": true,
-    "price": 160000
+    "price": 160000,
+    "distance": "30 km"
   },
   {
     "id": "cerduo",
