@@ -95,8 +95,8 @@ const tours=[
     ],
     "level": 2,
     "skill": [
-      "Avanzado a experto",
-      "Advanced to expert"
+      "Avanzado",
+      "Advanced"
     ],
     "time": [
       "5 horas",
@@ -135,8 +135,8 @@ const tours=[
     ],
     "level": 2,
     "skill": [
-      "Avanzado a experto",
-      "Advanced to expert"
+      "Avanzado",
+      "Advanced"
     ],
     "time": [
       "5 horas",
