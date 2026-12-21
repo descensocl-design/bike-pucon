@@ -78,9 +78,10 @@ function tourMetrics(t){return [
  ...(t.routes?[[T('Recorridos','Routes'),pick(t.routes)]]:[])
 ]}
 function cards(f){
- filter=f;let levels=lang?['All','Beginner','Advanced','Multi-day']:['Todos','Principiante','Avanzado','Varios días']
+ filter=f;let levels=lang?['All','Beginner','Intermediate','Advanced','Multi-day']:['Todos','Principiante','Intermedio','Avanzado','Varios días']
+ const matches=t=>f===0||(f===1&&t.level===1)||((f===2||f===3)&&t.level===2)||(f===4&&t.level===3)
  $('.filters').innerHTML=levels.map((v,i)=>`<button aria-pressed="${f===i}" onclick="cards(${i})">${v}</button>`).join('')
- $('.cards').innerHTML=tours.map((t,i)=>f&&t.level!==f?'':`<button class="card" onclick="detail(${i})"><img loading="lazy" src="img/${t.id+t.photos[0]}.webp" alt=""><span class="badge">${pick(t.skill)}</span><strong>${pick(t.name)}</strong>${priceBlock(t)}<div class="card-metrics">${tourMetrics(t).map(([label,value])=>`<div><small>${label}</small><span>${value}</span></div>`).join('')}</div><span class="more">${T('Ver tour','Tour details')} ＋</span></button>`).join('')
+ $('.cards').innerHTML=tours.map((t,i)=>!matches(t)?'':`<button class="card" onclick="detail(${i})"><img loading="lazy" src="img/${t.id+t.photos[0]}.webp" alt=""><span class="badge">${pick(t.skill)}</span><strong>${pick(t.name)}</strong>${priceBlock(t)}<div class="card-metrics">${tourMetrics(t).map(([label,value])=>`<div><small>${label}</small><span>${value}</span></div>`).join('')}</div><span class="more">${T('Ver tour','Tour details')} ＋</span></button>`).join('')
 }
 function detail(n){
  const t=current=tours[n];idx=0;
